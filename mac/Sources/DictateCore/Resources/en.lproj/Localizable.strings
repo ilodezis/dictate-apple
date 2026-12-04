@@ -1,0 +1,78 @@
+/* UI strings, English is the fallback. Russian lives in ru.lproj; macOS picks by system language.
+   Keys match win/Dictate/Core/Strings.resx where the Windows client says the same thing. */
+
+"ModRightCmd" = "right ⌘";
+"ModLeftCmd" = "left ⌘";
+"ModRightOpt" = "right ⌥";
+"ModLeftOpt" = "left ⌥";
+"ModRightCtrl" = "right ⌃";
+"ModLeftCtrl" = "left ⌃";
+"ModRightShift" = "right ⇧";
+"ModLeftShift" = "left ⇧";
+"ModFn" = "Fn";
+"KeySpace" = "Space";
+"KeyReturn" = "Return";
+"KeyTab" = "Tab";
+"KeyDelete" = "Delete";
+"KeyEsc" = "Esc";
+
+"ErrorNoMicrophone" = "no microphone";
+
+"StatusRecording" = "Recording…";
+"StatusSending" = "Transcribing…";
+"StatusHotkey" = "Hotkey: %@";
+
+"NoticeNoToken" = "No token: menu → Settings";
+"NoticeNoMicrophoneAccess" = "No microphone access";
+"NoticeMicrophone" = "Microphone: %@";
+"NoticeEmpty" = "Empty transcript";
+"NoticeCopiedNoPaste" = "On the clipboard: no permission to paste";
+"NoticeSaved" = "Not sent, recording saved. %@";
+"NoticeNotSaved" = "Not sent and not saved: %@";
+"NoticeRetryFailed" = "Resend failed: %@";
+"NoticeRetriedNoText" = "Resent, no text";
+"NoticeRetriedCopied" = "Resent, the last one is on the clipboard";
+"NoticeAutostart" = "Launch at login: %@";
+"NoticeNothingToPaste" = "Nothing to paste yet";
+"NoticeTermAdded" = "In the dictionary: %@";
+"NoticeTermRemoved" = "Removed from the dictionary: %@";
+"NoticeDictionaryFailed" = "Dictionary: %@";
+"NoticeCopyTermFirst" = "Copy a word or a short phrase first (up to 60 characters, no commas)";
+"NoticeNoSpeech" = "No speech heard";
+"NoticeRejected" = "The server refused this recording, kept in failed/rejected. %@";
+"NoticeRetriedRejected" = "Resent; the server refused %d, kept in failed/rejected";
+"NoticeLimit" = "Stopped at 10 minutes and sent";
+
+"MenuGrantAccessibility" = "Grant Accessibility…";
+"MenuEnterToken" = "Enter token…";
+"MenuRecent" = "Recent, click to copy";
+"MenuOlder" = "Older (%ld)";
+"MenuAddCopied" = "Add the copied word to the dictionary";
+"AddWordTitle" = "Add to dictionary";
+"AddWordHint" = "A word or short phrase; several at once separated by commas";
+"ButtonAdd" = "Add";
+"MenuDictionary" = "Dictionary (%ld)…";
+"DictionaryTitle" = "Dictionary";
+"ButtonRemove" = "Remove";
+"MenuRetry" = "Resend unsent (%ld)";
+"MenuSettings" = "Settings…";
+"MenuQuit" = "Quit";
+
+"SettingsHotkey" = "Hotkey";
+"SettingsCapture" = "Press a key… Esc cancels";
+"SettingsHint" = "Hold to record until you let go. Tap to record until the next tap. Esc cancels the recording.";
+"SettingsPasteHotkey" = "Paste the last one again";
+"SettingsPasteHint" = "A key with modifiers. For when the text went to the wrong window.";
+"SettingsToken" = "Token";
+"SettingsTokenSaved" = "saved in Keychain";
+"SettingsTokenSave" = "Save token";
+"SettingsAutostart" = "Launch at login";
+"SettingsMicrophone" = "Microphone";
+"SettingsAccessibility" = "Accessibility";
+"SettingsGranted" = "granted";
+"SettingsGrant" = "Grant…";
+
+"NoticeNoServer" = "No server address: menu → Settings (https only)";
+"MenuEnterServer" = "Enter server address…";
+"SettingsServer" = "Server";
+"SettingsServerSave" = "Save address";

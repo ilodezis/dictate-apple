@@ -1,0 +1,89 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build unsigned ipa
+        env:
+          DICTATE_BUNDLE_ID: ${{ vars.DICTATE_BUNDLE_ID }}
+          DICTATE_APP_GROUP: ${{ vars.DICTATE_APP_GROUP }}
+          DICTATE_VERSION: 0.1.${{ github.run_number }}
+          DICTATE_BUILD: ${{ github.run_number }}
+        run: |
+          brew install xcodegen
+          bash ios/ci-build.sh
+
+      - name: Publish to the rolling release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || \
+            gh release create latest --title "Latest build" --notes "Unsigned build. Re-sign it on the device before installing."
+          gh release upload latest ios/build/Dictate.ipa ios/build/source.json ios/build/icon.png --clobber
+
+  # The macOS client: tests (shared audio encoding included), a build, and Dictate-mac.zip in the same release.
+  # Signed with the Apple Development certificate when the repo has it, so macOS keeps the microphone and
+  # accessibility permissions across updates; ad-hoc otherwise, and macOS asks for them after every update.
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+      MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Import signing certificate
+        if: env.MAC_CERT_P12 != ''
+        run: |
+          keychain="$RUNNER_TEMP/build.keychain-db"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          # The intermediate certificate codesign fails without (errSecInternalComponent).
+          curl -fsSLo "$RUNNER_TEMP/wwdr.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          security import "$RUNNER_TEMP/wwdr.cer" -k "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+
+      - name: Test and build
+        working-directory: mac
+        env:
+          CI: "true"
+          VERSION: 0.1.${{ github.run_number }}
+          BUNDLE_ID: ${{ vars.DICTATE_MAC_BUNDLE_ID || vars.DICTATE_BUNDLE_ID }}
+        run: |
+          export DEVELOPER_DIR="$(xcode-select -p)"
+          if [ -n "$BUNDLE_ID" ]; then plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" Info.plist; fi
+          swift test
+          sh build.sh
+          codesign -dv build/Dictate.app 2>&1 | grep -E '^(Identifier|Authority|Signature)' || true
+          ditto -c -k --keepParent build/Dictate.app Dictate-mac.zip
+
+      - name: Publish to the rolling release
+        working-directory: mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest build" --notes "" || true
+          gh release upload latest Dictate-mac.zip --clobber
+          gh release edit latest --notes "iOS: Dictate.ipa is unsigned; re-sign it on the device (Feather: add source.json from this release).
+          macOS: unzip Dictate-mac.zip, move Dictate.app to Applications, then right-click it and choose Open the first time (the app is not notarized). Set the server address and token in Settings."

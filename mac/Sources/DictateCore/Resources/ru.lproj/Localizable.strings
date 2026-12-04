@@ -1,0 +1,75 @@
+"ModRightCmd" = "правый ⌘";
+"ModLeftCmd" = "левый ⌘";
+"ModRightOpt" = "правый ⌥";
+"ModLeftOpt" = "левый ⌥";
+"ModRightCtrl" = "правый ⌃";
+"ModLeftCtrl" = "левый ⌃";
+"ModRightShift" = "правый ⇧";
+"ModLeftShift" = "левый ⇧";
+"ModFn" = "Fn";
+"KeySpace" = "Пробел";
+"KeyReturn" = "Return";
+"KeyTab" = "Tab";
+"KeyDelete" = "Delete";
+"KeyEsc" = "Esc";
+
+"ErrorNoMicrophone" = "нет микрофона";
+
+"StatusRecording" = "Запись…";
+"StatusSending" = "Распознаю…";
+"StatusHotkey" = "Хоткей: %@";
+
+"NoticeNoToken" = "Нет токена: меню → Настройки";
+"NoticeNoMicrophoneAccess" = "Нет доступа к микрофону";
+"NoticeMicrophone" = "Микрофон: %@";
+"NoticeEmpty" = "Пустая расшифровка";
+"NoticeCopiedNoPaste" = "В буфере: нет доступа для вставки";
+"NoticeSaved" = "Не отправилось, запись сохранена. %@";
+"NoticeNotSaved" = "Не отправилось и не сохранилось: %@";
+"NoticeRetryFailed" = "Не дослалось: %@";
+"NoticeRetriedNoText" = "Дослано, текста нет";
+"NoticeRetriedCopied" = "Дослано, последнее в буфере";
+"NoticeAutostart" = "Автозапуск: %@";
+"NoticeNothingToPaste" = "Вставлять пока нечего";
+"NoticeTermAdded" = "В словаре: %@";
+"NoticeTermRemoved" = "Убрано из словаря: %@";
+"NoticeDictionaryFailed" = "Словарь: %@";
+"NoticeCopyTermFirst" = "Сначала скопируй слово или короткую фразу (до 60 символов, без запятых)";
+"NoticeNoSpeech" = "Речь не услышана";
+"NoticeRejected" = "Сервер не принял запись, она лежит в failed/rejected. %@";
+"NoticeRetriedRejected" = "Дослано; сервер не принял %d, они в failed/rejected";
+"NoticeLimit" = "Запись остановлена на 10 минутах и отправлена";
+
+"MenuGrantAccessibility" = "Выдать «Универсальный доступ»…";
+"MenuEnterToken" = "Вписать токен…";
+"MenuRecent" = "Последние, клик копирует";
+"MenuOlder" = "Раньше (%ld)";
+"MenuAddCopied" = "Добавить скопированное слово в словарь";
+"AddWordTitle" = "Добавить в словарь";
+"AddWordHint" = "Слово или короткая фраза; несколько — через запятую";
+"ButtonAdd" = "Добавить";
+"MenuDictionary" = "Словарь (%ld)…";
+"DictionaryTitle" = "Словарь";
+"ButtonRemove" = "Удалить";
+"MenuRetry" = "Дослать неотправленные (%ld)";
+"MenuSettings" = "Настройки…";
+"MenuQuit" = "Выйти";
+
+"SettingsHotkey" = "Хоткей";
+"SettingsCapture" = "Нажми клавишу… Esc — отмена";
+"SettingsHint" = "Держишь — пишет, пока не отпустишь. Коротко нажал — пишет до следующего нажатия. Esc отменяет запись.";
+"SettingsPasteHotkey" = "Вставить последнее ещё раз";
+"SettingsPasteHint" = "Клавиша с модификаторами. Выручает, если текст ушёл не в то окно.";
+"SettingsToken" = "Токен";
+"SettingsTokenSaved" = "сохранён в Keychain";
+"SettingsTokenSave" = "Сохранить токен";
+"SettingsAutostart" = "Запускать при входе";
+"SettingsMicrophone" = "Микрофон";
+"SettingsAccessibility" = "Универсальный доступ";
+"SettingsGranted" = "есть";
+"SettingsGrant" = "Выдать…";
+
+"NoticeNoServer" = "Нет адреса сервера: меню → Настройки (только https)";
+"MenuEnterServer" = "Вписать адрес сервера…";
+"SettingsServer" = "Сервер";
+"SettingsServerSave" = "Сохранить адрес";
